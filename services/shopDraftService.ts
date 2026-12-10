@@ -516,6 +516,8 @@ export async function publishDraft(id: string, userId: string): Promise<{ succes
       cheeky_vibes: sd.known_for || [],
       instagram_url: sd.instagram_url || null,
       open_hours: sd.hours || null,
+      website_url: sd.website_url || null,
+      maps_url: sd.google_maps_url || null,
     })
     .select()
     .single();
