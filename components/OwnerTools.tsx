@@ -143,7 +143,11 @@ export const SpecialtyMenuEditor = ({
     const safeItems = items || [];
     const [newItem, setNewItem] = useState({ name: '', desc: '' });
     const [isAdding, setIsAdding] = useState(false);
+    const [editingIdx, setEditingIdx] = useState<number | null>(null);
+    const [editingItem, setEditingItem] = useState({ name: '', desc: '' });
 
+    // All hooks must run before this return: isOwner flips to true once the
+    // signed-in user loads, and a changed hook count crashes the page (React #310).
     if (!isOwner && safeItems.length === 0) return null;
 
     const handleAdd = () => {
@@ -157,9 +161,6 @@ export const SpecialtyMenuEditor = ({
     const handleRemove = (idx: number) => {
         onUpdate(safeItems.filter((_, i) => i !== idx));
     };
-
-    const [editingIdx, setEditingIdx] = useState<number | null>(null);
-    const [editingItem, setEditingItem] = useState({ name: '', desc: '' });
 
     const moveItem = (idx: number, direction: 'up' | 'down') => {
         const newItems = [...safeItems];
